@@ -124,12 +124,20 @@ build_script:
   #     from this machine's network address. The one gate that proves this on Windows.
   - npx playwright test tests/e2e/add-a-pc.spec.js
   - npx playwright test tests/e2e/station-screens.spec.js
+  # 5d. Layout guard (dist-test/, unobfuscated; owner 2026-11-27). What the screens
+  #     LOOK like, on the packaged build at this VM's 1024x768, in English and Arabic:
+  #     the header, the category bar in one row, the pay button's place, every POS
+  #     button for a role without permissions, and no UI label cut with "..." on the
+  #     POS or any Control Panel page (beyond fixtures/clip-baseline.json). v0.1.70
+  #     shipped a category grid that only the packaged build's stylesheet order made.
+  - npx playwright test tests/e2e/layout-guard.spec.js
   # 6. All green — publish dist/ artifacts to the releases repo.
   #    TO DRY-RUN THIS PIPELINE AGAIN (e.g. after reworking the gates): comment
   #    out the single line below. Steps 1-5 still run and still fail the build if
   #    anything breaks, but nothing is uploaded — which is how you prove the
   #    packaged suite passes on Windows without staking a release on it.
-  - node scripts/publish-release.js
+  # DRY RUN 2026-11-27 (first run of step 5d, the layout guard): publish commented out.
+  # - node scripts/publish-release.js
 
 # When a gate fails, keep the evidence. Playwright writes error-context.md and
 # trace.zip per failed test (see playwright.config.js `screenshot`/`trace`), and
