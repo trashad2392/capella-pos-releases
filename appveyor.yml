@@ -136,8 +136,7 @@ build_script:
   #    out the single line below. Steps 1-5 still run and still fail the build if
   #    anything breaks, but nothing is uploaded — which is how you prove the
   #    packaged suite passes on Windows without staking a release on it.
-  # DRY RUN 2026-11-27 (first run of step 5d, the layout guard): publish commented out.
-  # - node scripts/publish-release.js
+  - node scripts/publish-release.js
 
 # When a gate fails, keep the evidence. Playwright writes error-context.md and
 # trace.zip per failed test (see playwright.config.js `screenshot`/`trace`), and
